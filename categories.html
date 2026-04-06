@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Categories - BARTER</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .category-filters {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .category-btn {
+            background-color: #45433E;
+            color: #FFFFFF;
+            padding: 12px 25px;
+            border: 2px solid #E9322E;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: #E9322E;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>BARTER</h1>
+                <p class="tagline">Smart Shopping with AI-Powered Negotiation</p>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="products.html">All Products</a>
+                <a href="categories.html">Product Category</a>
+            </nav>
+            <div class="header-actions">
+                <span id="welcomeMessage"></span>
+                <button id="loginBtn" class="btn-secondary">Login</button>
+                <button id="signupBtn" class="btn-secondary">Sign Up</button>
+                <button id="logoutBtn" class="btn-secondary" style="display:none;">Logout</button>
+                <button class="btn-primary cart-btn">🛒 Buy Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Filters -->
+    <section class="category-filters">
+        <div class="container">
+            <h2 style="color: #E9322E; margin-bottom: 30px;">Browse by Category</h2>
+            <button class="category-btn active" onclick="filterByCategory('all')">All Products</button>
+            <button class="category-btn" onclick="filterByCategory('Electronics')">Electronics</button>
+            <button class="category-btn" onclick="filterByCategory('Accessories')">Accessories</button>
+            <button class="category-btn" onclick="filterByCategory('Home')">Home</button>
+            <button class="category-btn" onclick="filterByCategory('Furniture')">Furniture</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="featured-products" style="padding-top: 20px;">
+        <div class="container">
+            <div id="productGrid" class="product-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Barter - AI-Powered Negotiation Shopping. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <p class="error-message" id="loginError"></p>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="form-footer">Don't have an account? <a href="#" onclick="switchToSignup()">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSignupModal()">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required>
+                <p class="error-message" id="signupError"></p>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <p class="form-footer">Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Load all products when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductsByCategory('all');
+        });
+
+        // Filter products by category
+        function filterByCategory(category) {
+            loadProductsByCategory(category);
+            
+            // Update active button
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

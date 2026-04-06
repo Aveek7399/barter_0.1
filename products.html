@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - BARTER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>BARTER</h1>
+                <p class="tagline">Smart Shopping with AI-Powered Negotiation</p>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="products.html">All Products</a>
+                <a href="categories.html">Product Category</a>
+            </nav>
+            <div class="header-actions">
+                <span id="welcomeMessage"></span>
+                <button id="loginBtn" class="btn-secondary">Login</button>
+                <button id="signupBtn" class="btn-secondary">Sign Up</button>
+                <button id="logoutBtn" class="btn-secondary" style="display:none;">Logout</button>
+                <button class="btn-primary cart-btn">🛒 Buy Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section class="featured-products" style="padding-top: 40px;">
+        <div class="container">
+            <h2>All Products</h2>
+            <p style="text-align: center; color: #959794; margin-bottom: 40px;">Browse our complete collection of products</p>
+            <div id="productGrid" class="product-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Barter - AI-Powered Negotiation Shopping. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <p class="error-message" id="loginError"></p>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="form-footer">Don't have an account? <a href="#" onclick="switchToSignup()">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSignupModal()">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required>
+                <p class="error-message" id="signupError"></p>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <p class="form-footer">Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Load all products when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAllProducts();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARTER - Smart Shopping with AI-Powered Negotiation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>BARTER</h1>
+                <p class="tagline">Smart Shopping with AI-Powered Negotiation</p>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="products.html">All Products</a>
+                <a href="categories.html">Product Category</a>
+            </nav>
+            <div class="header-actions">
+                <span id="welcomeMessage"></span>
+                <button id="loginBtn" class="btn-secondary">Login</button>
+                <button id="signupBtn" class="btn-secondary">Sign Up</button>
+                <button id="logoutBtn" class="btn-secondary" style="display:none;">Logout</button>
+                <button class="btn-primary cart-btn">🛒 Buy Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="animated-text">Chat. Negotiate. Buy.</h2>
+                <p>Experience the future of online shopping with AI-powered negotiation</p>
+                <button class="btn-cta" onclick="window.location.href='products.html'">Start Shopping</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Barter -->
+    <section class="about">
+        <div class="container">
+            <h2>About Barter</h2>
+            <p>Barter is your AI-powered negotiation assistant that helps you get the best deals on your favorite products. Chat with our smart AI, negotiate prices naturally, and enjoy a personalized shopping experience like never before.</p>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div id="featuredGrid" class="product-grid">
+                <!-- Products will be loaded here -->
+            </div>
+            <div class="view-all">
+                <button class="btn-primary" onclick="window.location.href='products.html'">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Teaser -->
+    <section class="chatbot-teaser">
+        <div class="container">
+            <div class="teaser-content">
+                <h3>🤖 Hi, I'm Barter!</h3>
+                <p>Want help finding your perfect deal? Click on any product and let's negotiate!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Signup Reminder -->
+    <section class="login-reminder" id="loginReminder">
+        <div class="container">
+            <div class="reminder-content">
+                <h3>Create an account to save your favorite products and chat history!</h3>
+                <div class="reminder-buttons">
+                    <button class="btn-primary" onclick="openLoginModal()">Login</button>
+                    <button class="btn-secondary" onclick="openSignupModal()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Barter - AI-Powered Negotiation Shopping. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <p class="error-message" id="loginError"></p>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="form-footer">Don't have an account? <a href="#" onclick="switchToSignup()">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSignupModal()">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required>
+                <p class="error-message" id="signupError"></p>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <p class="form-footer">Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

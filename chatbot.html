@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with Barter - AI Negotiation Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .chat-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #45433E;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .chat-header {
+            background-color: #E9322E;
+            color: #FFFFFF;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .product-info-box {
+            background-color: #19171A;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .product-info-box img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-details h3 {
+            color: #E9322E;
+            margin-bottom: 10px;
+        }
+
+        .product-details p {
+            color: #959794;
+            margin: 5px 0;
+        }
+
+        .price-display {
+            color: #FFFFFF;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #19171A;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-bubble {
+            background-color: #45433E;
+            color: #FFFFFF;
+        }
+
+        .message.user .message-bubble {
+            background-color: #E9322E;
+            color: #FFFFFF;
+        }
+
+        .timestamp {
+            font-size: 11px;
+            color: #959794;
+            margin-top: 5px;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            background-color: #45433E;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #959794;
+            border-radius: 25px;
+            background-color: #19171A;
+            color: #FFFFFF;
+            font-size: 16px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #E9322E;
+        }
+
+        .send-btn {
+            background-color: #E9322E;
+            color: #FFFFFF;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            background-color: #c72a26;
+        }
+
+        .deal-summary {
+            background-color: #19171A;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .deal-summary.show {
+            display: block;
+        }
+
+        .deal-summary h3 {
+            color: #E9322E;
+            margin-bottom: 15px;
+        }
+
+        .deal-summary .summary-item {
+            margin: 10px 0;
+            color: #FFFFFF;
+        }
+
+        .deal-summary .discount {
+            color: #00C853;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .back-btn {
+            background-color: #959794;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px;
+        }
+
+        .back-btn:hover {
+            background-color: #45433E;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn" onclick="window.location.href='products.html'">← Back to Products</button>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Chat with Barter 🤖</h2>
+                <p>Your AI Negotiation Assistant</p>
+            </div>
+
+            <div class="product-info-box" id="productInfo">
+                <!-- Product info will be loaded here -->
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will appear here -->
+            </div>
+
+            <div class="deal-summary" id="dealSummary">
+                <!-- Deal summary will appear here -->
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="userInput" class="chat-input" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="chatbot-logic.js"></script>
+</body>
+</html>
